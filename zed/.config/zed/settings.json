@@ -8,6 +8,23 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   // "vim_mode": true,
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
   "relative_line_numbers": true,
   "ui_font_size": 18,
   "buffer_font_family": "SpaceMono Nerd Font",
