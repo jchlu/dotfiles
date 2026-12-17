@@ -36,9 +36,9 @@ alias pm='sudo pacman '
 alias pmu='sudo pacman -Syu'
 alias dotbak='rsync --archive --compress --verbose --human-readable --partial --progress --update ~/dotfiles /run/media/jchlu/data'
 alias projbak='rsync --archive --compress --verbose --human-readable --partial --progress --update ~/Projects /run/media/jchlu/data'
-alias ra="ranger"
-alias rtw89='yay --noconfirm -S rtw89-dkms-git && sudo dracut -f --regenerate-all'
-alias sb='npx supabase'
+# alias ra="ranger"
+# alias rtw89='yay --noconfirm -S rtw89-dkms-git && sudo dracut -f --regenerate-all'
+# alias sb='npx supabase'
 alias shutdown='systemctl poweroff'
 alias sudoedit='sudo -E -s '
 alias tmc='transmission-client'
@@ -50,24 +50,12 @@ alias v='$EDITOR'
 alias vim='$EDITOR'
 alias wifi='nmtui'
 alias wip='rsync -r ~/Projects/Python/FCPA ~/MEGA/Florida\ Chiropractic/WIP/'
-alias yaya="yay --aururl $(grep 'Server' /etc/pacman.d/mirrorlist | head -n 1 | awk '{print $3}')" 
-alias yup='rate-mirrors arch | sudo tee /etc/pacman.d/mirrorlist && yay'
+# alias yaya="yes "" | yay --aururl $(grep 'Server' /etc/pacman.d/mirrorlist | head -n 1 | awk '{print $3}')" 
+# alias yup='rate-mirrors arch | sudo tee /etc/pacman.d/mirrorlist && yes "" | yay && tldr --update'
 alias pup='rate-mirrors arch | sudo tee /etc/pacman.d/mirrorlist && sudo pacman -Syu'
 alias y='yazi'
 alias zr='source ~/.zshrc'
 alias zed='zeditor'
-
-# -----------------------------------------------------
-# ML4W Apps
-# -----------------------------------------------------
-alias ml4w='~/.config/ml4w/apps/ML4W_Welcome-x86_64.AppImage'
-alias ml4w-settings='~/.config/ml4w/apps/ML4W_Dotfiles_Settings-x86_64.AppImage'
-alias ml4w-sidebar='ags -t sidebar'
-alias ml4w-hyprland='~/.config/ml4w/apps/ML4W_Hyprland_Settings-x86_64.AppImage'
-alias ml4w-diagnosis='~/.config/hypr/scripts/diagnosis.sh'
-alias ml4w-hyprland-diagnosis='~/.config/hypr/scripts/diagnosis.sh'
-alias ml4w-qtile-diagnosis='~/.config/ml4w/qtile/scripts/diagnosis.sh'
-alias ml4w-update='~/.config/ml4w/update.sh'
 
 # -----------------------------------------------------
 # Git
@@ -113,4 +101,13 @@ fi
 
 # Attach to created session
 tmux attach-session -t $1
+}
+
+#scp a file to thr Jellyfin box
+scpn() {
+  scp $1 noloport:/home/jchlu/Jellyfin/
+}
+
+cconv() {
+  wget -qO- "http://www.google.com/finance/converter?a=$1&from=$2&to=$3" |  sed '/res/!d;s/<[^>]*>//g';
 }

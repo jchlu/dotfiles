@@ -63,3 +63,6 @@ if [ -d "$HOME/.lando" ] ; then
   # Lando
   export PATH="/home/jchlu/.lando/bin${PATH+:$PATH}"; #landopath
 fi
+
+# export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+export MANPAGER="nvim +Man!"
