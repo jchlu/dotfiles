@@ -1,0 +1,15 @@
+[Unit]
+Description=No-IP Dynamic Update Client
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Environment="NOIP_USERNAME=m4vxcaz"
+Environment="NOIP_PASSWORD=JByHCLodBdu7"
+Environment="NOIP_HOSTNAMES=ppc3.ddns.net"
+ExecStart=/usr/bin/noip-duc
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=X11 XEmbed tray to StatusNotifier proxy
+After=niri.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/xembedsniproxy
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=niri.service

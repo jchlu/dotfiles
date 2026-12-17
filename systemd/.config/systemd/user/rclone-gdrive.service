@@ -1,0 +1,16 @@
+[Unit]
+Description=rclone mount Google Drive
+Documentation=man:rclone(1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/rclone mount gdrive: "/home/jchlu/Google Drive" --config /home/jchlu/.config/rclone/rclone.conf --vfs-cache-mode full --vfs-cache-max-size 10G --dir-cache-time 1000h --poll-interval 1m --umask 022
+ExecStop=/usr/bin/fusermount3 -u "/home/jchlu/Google Drive"
+Restart=on-failure
+RestartSec=10
+KillMode=mixed
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Autostart service for udiskie
+Requires=niri.service
+After=niri.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/udiskie --tray --notify
+
+[Install]
+WantedBy=xdg-desktop-autostart.target

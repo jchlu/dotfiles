@@ -1,0 +1,13 @@
+[Unit]
+Description=Forward 127.0.0.1:3000 to noloport:3000
+Documentation=man:socat(1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/socat TCP-LISTEN:3000,bind=127.0.0.1,fork,reuseaddr TCP:noloport:3000
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
