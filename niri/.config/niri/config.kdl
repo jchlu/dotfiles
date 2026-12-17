@@ -40,7 +40,6 @@ config-notification {
 
 gestures {
     hot-corners {
-        off
     }
 }
 
@@ -49,7 +48,8 @@ gestures {
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Input
 input {
     keyboard {
-        xkb {
+        xkb {            
+          options "compose:ralt"
         }
         numlock
     }
@@ -61,8 +61,10 @@ input {
         natural-scroll
     }
     mouse {
+      natural-scroll
     }
     trackpoint {
+      natural-scroll
     }
 }
 // You can configure outputs by their name, which you can find
@@ -150,9 +152,12 @@ overview {
 // See the binds section below for more spawn examples.
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
-spawn-at-startup "dms" "run"
+// spawn-sh-at-startup  "systemctl--user import-environment DISPLAY WAYLAND_DISPLAY"
+// spawn-at-startup "dms" "run"
+spawn-at-startup "noctalia"
 spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
-spawn-sh-at-startup "ghostty --window-width=1916 --window-height=1031"
+spawn-at-startup "ghostty"
+
 environment {
   XDG_CURRENT_DESKTOP "niri"
   QT_QPA_PLATFORM "wayland"
@@ -161,6 +166,8 @@ environment {
   QT_QPA_PLATFORMTHEME_QT6 "gtk3"
   TERMINAL "ghostty"
 }
+
+
 hotkey-overlay {
     skip-at-startup
 }
@@ -210,12 +217,43 @@ window-rule {
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
 }
+// The xembedsniproxy helper (XEmbed->StatusNotifier tray bridge for megasync)
+// creates a mapped X11 container window that niri otherwise shows as a
+// full-size tile. Park it as an invisible 1x1 floating window.
+window-rule {
+    match app-id=r#"^xembedsniproxy$"#
+    open-floating true
+    open-focused false
+    min-width 1
+    max-width 1
+    min-height 1
+    max-height 1
+    opacity 0.0
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+    shadow {
+        off
+    }
+}
 window-rule {
     match app-id=r#"^org\.gnome\."#
     draw-border-with-background false
-    geometry-corner-radius 12
+    geometry-corner-radius 20
     clip-to-geometry true
 }
+
+// Floating Noctalia settings window.
+window-rule {
+  match app-id="dev.noctalia.Noctalia"
+  open-floating true
+  default-column-width { fixed 1080; }
+  default-window-height { fixed 920; }
+}
+
 window-rule {
     match app-id=r#"^gnome-control-center$"#
     match app-id=r#"^pavucontrol$"#
@@ -236,8 +274,7 @@ window-rule {
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     match app-id="Alacritty"
     match app-id="zen"
-    match app-id="com.mitchellh.ghostty"
-    match app-id="kitty"
+    match app-id="ghostty"
     draw-border-with-background false
     opacity 0.9
 }
@@ -250,11 +287,20 @@ window-rule {
     match app-id="zoom"
     open-floating true
 }
+
 window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
 }
+
 binds {
+     // Core Noctalia binds
+    Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Comma { spawn-sh "noctalia msg settings-toggle"; }
+    Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
+    // Niri has a built-in window switcher you might want to try it to see which one you prefer.   
+
     // === System & Overview ===
     Mod+D { spawn "niri" "msg" "action" "toggle-overview"; }
     Mod+Tab repeat=false { toggle-overview; }
@@ -265,19 +311,30 @@ binds {
     Mod+Ctrl+B hotkey-overlay-title="Start alternative web browser: Chromium" { spawn "chromium" "--ozone-platform=x11" ; } 
     Mod+G hotkey-overlay-title="Run an Application: betterbird" { spawn "betterbird"; }
     Mod+Return hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
-    Mod+Space hotkey-overlay-title="Application Launcher" {
-        spawn "dms" "ipc" "call" "spotlight" "toggle";
-    }
-    Mod+E hotkey-overlay-title="Start file manager: nautilus" { spawn "nautilus" ; }
+    // Mod+Space hotkey-overlay-title="Application Launcher" {
+    //     spawn "dms" "ipc" "call" "spotlight" "toggle";
+    // }
+    Mod+E hotkey-overlay-title="Start file manager: luciole" { spawn "luciole" ; }
+
+    // Audio & Brightness
+    XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
+    XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
+
+    Mod+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
+
+ /* 
     Mod+V hotkey-overlay-title="Clipboard Manager" {
         spawn "dms" "ipc" "call" "clipboard" "toggle";
     }
     Mod+M hotkey-overlay-title="Task Manager" {
         spawn "dms" "ipc" "call" "processlist" "toggle";
     }
-    Mod+Comma hotkey-overlay-title="Settings" {
-        spawn "dms" "ipc" "call" "settings" "toggle";
-    }
+    // Mod+Comma hotkey-overlay-title="Settings" {
+    //     spawn "dms" "ipc" "call" "settings" "toggle";
+    // }
     Mod+Y hotkey-overlay-title="Browse Wallpapers" {
         spawn "dms" "ipc" "call" "dankdash" "wallpaper";
     }
@@ -314,7 +371,7 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true {
        spawn "dms" "ipc" "call" "brightness" "decrement" "5" "";
     }
-
+    */
     // === Window Management ===
     Mod+Q repeat=false { close-window; }
     Mod+F { maximize-column; }
@@ -456,3 +513,12 @@ binds {
 debug {
     honor-xdg-activation-with-invalid-serial
 }
+
+// DMS Include Configs
+/*
+include "dms/binds.kdl"
+include "dms/input.kdl"
+include "dms/layout.kdl"
+*/
+
+include "noctalia.kdl"
